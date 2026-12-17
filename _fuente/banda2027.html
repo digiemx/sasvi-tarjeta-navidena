@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:1200px;height:620px;overflow:hidden}</style></head><body>
+<svg id="s" width="1200" height="620" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="bg" cx="50%" cy="45%" r="70%"><stop offset="0" stop-color="#24538A"/><stop offset=".6" stop-color="#1A3D66"/><stop offset="1" stop-color="#0B1E33"/></radialGradient>
+ <linearGradient id="num" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFD9A8"/><stop offset=".45" stop-color="#F39143"/><stop offset="1" stop-color="#D2600F"/></linearGradient>
+ <filter id="b" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="36"/></filter>
+ <filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="x"/><feMerge><feMergeNode in="x"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="tg" x="-20%" y="-30%" width="140%" height="160%"><feGaussianBlur stdDeviation="22"/></filter>
+</defs>
+<rect width="1200" height="620" fill="url(#bg)"/>
+<ellipse cx="600" cy="270" rx="380" ry="130" fill="#ED7523" opacity=".35" filter="url(#b)"/>
+<g id="rays" opacity=".18"></g>
+<g id="c"></g>
+<text x="600" y="355" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="290" letter-spacing="-8" fill="#ED7523" filter="url(#tg)" opacity=".7">2027</text>
+<text x="612" y="367" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="290" letter-spacing="-8" fill="#7A2E05" opacity=".55">2027</text>
+<text x="600" y="355" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="290" letter-spacing="-8" fill="url(#num)">2027</text>
+<text x="600" y="355" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="290" letter-spacing="-8" fill="none" stroke="#FFF1DF" stroke-width="2" opacity=".6">2027</text>
+<g id="sp"></g>
+<text x="600" y="490" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="58" fill="#FFFFFF" letter-spacing="-1">que llegue <tspan fill="#9BD36F">sano y salvo</tspan></text>
+</svg>
+<script>
+const NS='http://www.w3.org/2000/svg';let sd=11;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+function el(p,t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);document.getElementById(p).appendChild(e);return e}
+for(let i=0;i<24;i++){const a=i/24*Math.PI*2;el('rays','path',{d:`M600 270 L${600+Math.cos(a-.04)*900} ${270+Math.sin(a-.04)*900} L${600+Math.cos(a+.04)*900} ${270+Math.sin(a+.04)*900}Z`,fill:'#FFFFFF'})}
+const cols=['#ED7523','#FFFFFF','#9BD36F','#FFC27E','#6FA8E8'];
+for(let i=0;i<110;i++){const x=r()*1200,y=r()*620;if(x>170&&x<1030&&y>110&&y<520)continue;const col=cols[i%5];const k=i%3;
+ if(k==0)el('c','rect',{x,y,width:12+r()*14,height:6+r()*5,rx:2,fill:col,transform:`rotate(${r()*180} ${x} ${y})`});
+ else if(k==1)el('c','circle',{cx:x,cy:y,r:3+r()*6,fill:col});
+ else el('c','path',{d:`M${x} ${y} q 12 -14 24 0 t 24 0`,fill:'none',stroke:col,'stroke-width':5,'stroke-linecap':'round',transform:`rotate(${r()*180} ${x} ${y})`});}
+function star(x,y,s){el('sp','path',{d:`M${x} ${y-s} L${x+s*.22} ${y-s*.22} L${x+s} ${y} L${x+s*.22} ${y+s*.22} L${x} ${y+s} L${x-s*.22} ${y+s*.22} L${x-s} ${y} L${x-s*.22} ${y-s*.22}Z`,fill:'#FFFFFF',filter:'url(#gl)'})}
+star(255,140,26);star(960,135,22);star(1010,330,16);star(200,350,14);star(895,230,10);
+</script></body></html>
