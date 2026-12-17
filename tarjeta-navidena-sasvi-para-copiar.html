@@ -4,10 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="x-apple-disable-message-reformatting">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light only">
+<meta name="supported-color-schemes" content="light only">
 <title>Felices fiestas de parte de SASVI EHS</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
+  :root{color-scheme:light only;supported-color-schemes:light only;}
+  /* Gmail app en modo oscuro: conserva los colores del texto */
+  u + .body .gm-s{background:#000000;mix-blend-mode:screen;}
+  u + .body .gm-d{background:#000000;mix-blend-mode:difference;}
+  /* Outlook.com / Outlook app en modo oscuro */
+  [data-ogsb] .bgw{background-color:#FFFFFF !important;}
+  [data-ogsc] .tn{color:#1A3D66 !important;}
+  [data-ogsc] .to{color:#ED7523 !important;}
+  [data-ogsc] .tg{color:#3A4756 !important;}
+  @media (prefers-color-scheme:dark){.bgw{background-color:#FFFFFF !important;}.tn{color:#1A3D66 !important;}.to{color:#ED7523 !important;}.tg{color:#3A4756 !important;}}
   body{margin:0;padding:0;background:#FFFFFF;}
   table{border-collapse:collapse;}
   img{border:0;display:block;line-height:100%;outline:none;text-decoration:none;}
@@ -22,19 +33,19 @@
   }
 </style>
 </head>
-<body style="margin:0;padding:0;background:#FFFFFF;">
+<body class="body" style="margin:0;padding:0;background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);">
 <div style="display:none;max-height:0;overflow:hidden;opacity:0;">Gracias por confiar en SASVI este 2026. Le deseamos unas fiestas en paz y un 2027 seguro.</div>
 
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="bgw" bgcolor="#FFFFFF" style="background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);">
 <tr><td align="center" style="padding:0;">
 
-  <table role="presentation" class="wrap" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background:#FFFFFF;">
+  <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);" class="wrap bgw" bgcolor="#FFFFFF">
 
     <!-- franja festiva -->
     <tr><td height="12" style="height:12px;font-size:0;line-height:0;background:#ED7523;background-image:repeating-linear-gradient(135deg,#ED7523 0 14px,#FFFFFF 14px 22px,#4E9A3E 22px 36px,#FFFFFF 36px 44px);">&nbsp;</td></tr>
 
     <!-- logo -->
-    <tr><td align="center" style="padding:28px 40px 24px;">
+    <tr><td class="bgw" bgcolor="#FFFFFF" align="center" style="padding:28px 40px 24px;background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);">
       <a href="https://sasviehs.com/"><img src="https://raw.githubusercontent.com/digiemx/sasvi-tarjeta-navidena/main/img/sasvi-logo.png" width="210" alt="SASVI EHS · Seguridad, Bienestar y Medio ambiente" style="width:210px;height:auto;"></a>
     </td></tr>
 
@@ -44,16 +55,16 @@
     </td></tr>
 
     <!-- mensaje -->
-    <tr><td align="center" style="padding:8px 60px 0;font-size:0;line-height:0;">
+    <tr><td class="bgw" bgcolor="#FFFFFF" align="center" style="background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);padding:8px 60px 0;font-size:0;line-height:0;">
       <img src="https://raw.githubusercontent.com/digiemx/sasvi-tarjeta-navidena/main/img/sasvi-acebo.png" width="240" alt="" style="width:240px;height:auto;">
     </td></tr>
-    <tr><td class="px" align="center" style="padding:14px 64px 6px;font-family:'Plus Jakarta Sans',Arial,sans-serif;">
-      <p class="h2" style="margin:0 0 20px;font-size:38px;line-height:44px;font-weight:800;color:#1A3D66;letter-spacing:-0.8px;">Gracias por un año<br><span style="color:#ED7523;">más seguro</span></p>
-      <p style="margin:0;font-size:17px;line-height:28px;color:#3A4756;">Este 2026 cuidamos juntos a las personas, al entorno y a cada operación. Su confianza hizo posible cada logro, y eso es lo que más celebramos esta temporada.</p>
+    <tr><td class="px bgw" bgcolor="#FFFFFF" align="center" style="background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);padding:14px 64px 6px;font-family:'Plus Jakarta Sans',Arial,sans-serif;">
+      <p class="h2 tn" style="margin:0 0 20px;font-size:38px;line-height:44px;font-weight:800;color:#1A3D66;letter-spacing:-0.8px;"><span class="gm-s"><span class="gm-d">Gracias por un año<br><span class="to" style="color:#ED7523;">más seguro</span></span></span></p>
+      <p class="tg" style="margin:0;font-size:17px;line-height:28px;color:#3A4756;"><span class="gm-s"><span class="gm-d">Este 2026 cuidamos juntos a las personas, al entorno y a cada operación. Su confianza hizo posible cada logro, y eso es lo que más celebramos esta temporada.</span></span></p>
     </td></tr>
 
     <!-- foto -->
-    <tr><td class="px" style="padding:34px 50px 0;">
+    <tr><td class="px bgw" bgcolor="#FFFFFF" style="background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);padding:34px 50px 0;">
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
         <tr><td style="background:#ED7523;border-radius:22px;padding:6px;">
           <img class="full" src="https://raw.githubusercontent.com/digiemx/sasvi-tarjeta-navidena/main/img/sasvi-equipo.jpg" width="488" alt="Equipo de trabajo con equipo de protección" style="width:100%;max-width:488px;height:auto;border-radius:17px;">
@@ -62,8 +73,8 @@
     </td></tr>
 
     <!-- deseos -->
-    <tr><td class="px" align="center" style="padding:40px 50px 8px;font-family:'Plus Jakarta Sans',Arial,sans-serif;">
-      <p style="margin:0 0 22px;font-size:22px;line-height:28px;font-weight:800;color:#1A3D66;">Para usted, deseamos</p>
+    <tr><td class="px bgw" bgcolor="#FFFFFF" align="center" style="background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);padding:40px 50px 8px;font-family:'Plus Jakarta Sans',Arial,sans-serif;">
+      <p class="tn" style="margin:0 0 22px;font-size:22px;line-height:28px;font-weight:800;color:#1A3D66;"><span class="gm-s"><span class="gm-d">Para usted, deseamos</span></span></p>
       <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
         <td class="stack gap" width="33%" valign="top" style="padding:0 6px 0 0;">
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="background:#1A3D66;border-radius:18px;padding:22px 14px;height:150px;font-family:'Plus Jakarta Sans',Arial,sans-serif;">
@@ -95,10 +106,10 @@
     </td></tr>
 
     <!-- firma -->
-    <tr><td class="px" align="center" style="padding:36px 50px 44px;font-family:'Plus Jakarta Sans',Arial,sans-serif;">
+    <tr><td class="px bgw" bgcolor="#FFFFFF" align="center" style="background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF);padding:36px 50px 44px;font-family:'Plus Jakarta Sans',Arial,sans-serif;">
       <img src="https://raw.githubusercontent.com/digiemx/sasvi-tarjeta-navidena/main/img/sasvi-acebo.png" width="200" alt="" style="width:200px;height:auto;margin:0 auto 18px;">
-      <p style="margin:0 0 4px;font-size:16px;line-height:24px;color:#3A4756;">Con gratitud y los mejores deseos,</p>
-      <p style="margin:0 0 26px;font-size:24px;line-height:30px;font-weight:800;color:#1A3D66;">Equipo SASVI EHS</p>
+      <p class="tg" style="margin:0 0 4px;font-size:16px;line-height:24px;color:#3A4756;"><span class="gm-s"><span class="gm-d">Con gratitud y los mejores deseos,</span></span></p>
+      <p class="tn" style="margin:0 0 26px;font-size:24px;line-height:30px;font-weight:800;color:#1A3D66;"><span class="gm-s"><span class="gm-d">Equipo SASVI EHS</span></span></p>
       <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr>
         <td align="center" bgcolor="#ED7523" style="border-radius:30px;">
           <a href="https://sasviehs.com/" style="display:inline-block;padding:16px 36px;font-family:'Plus Jakarta Sans',Arial,sans-serif;font-size:15px;font-weight:700;color:#FFFFFF;border-radius:30px;">Visitar sasviehs.com &nbsp;&rarr;</a>

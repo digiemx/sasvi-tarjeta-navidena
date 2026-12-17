@@ -188,9 +188,18 @@ gift(660,1295,175,130,'#3F8F3A','#FFFFFF','2027');
 // título ornamental
 (function(){const P=g('titulo');
  const t=(a,txt)=>{const e=el('text',a,P);e.textContent=txt;return e};
- // FIESTAS con extrusión
- for(let k=10;k>=1;k--)t({x:600+k*1.2,y:500+k*1.6,'text-anchor':'middle','font-family':'Plus Jakarta Sans','font-weight':800,'font-size':176,'letter-spacing':6,fill:k>8?'#3A1503':'#9C4210'},'FIESTAS');
- t({x:600,y:500,'text-anchor':'middle','font-family':'Plus Jakarta Sans','font-weight':800,'font-size':176,'letter-spacing':6,fill:'url(#ft)'},'FIESTAS');
+ // FIESTAS dorado-naranja con contorno nieve, extrusión y brillo
+ const defs2=document.querySelector('defs');
+ const fg=el('linearGradient',{id:'ft2',x1:0,y1:0,x2:0,y2:1},defs2);
+ [[0,'#FFE3B0'],[.32,'#FFB25E'],[.55,'#F27A26'],[.8,'#E3630F'],[1,'#F59A4C']].forEach(([o,c])=>el('stop',{offset:o,'stop-color':c},fg));
+ const cpG=el('clipPath',{id:'gloss'},defs2);el('rect',{x:0,y:360,width:1200,height:66},cpG);
+ const F={x:600,y:500,'text-anchor':'middle','font-family':'Plus Jakarta Sans','font-weight':800,'font-size':176,'letter-spacing':8};
+ const W=(o)=>Object.assign({},F,o);
+ t(W({fill:'#ED7523',stroke:'#ED7523','stroke-width':14,'stroke-linejoin':'round',opacity:.55,filter:'url(#blur8)'}),'FIESTAS');
+ for(let k=12;k>=1;k--)t(W({x:600+k*1.1,y:500+k*1.5,fill:k>10?'#2A0F02':'#8E3A0B',stroke:k>10?'#2A0F02':'#8E3A0B','stroke-width':12,'stroke-linejoin':'round'}),'FIESTAS');
+ t(W({fill:'url(#ft2)',stroke:'#FFF6EA','stroke-width':12,'stroke-linejoin':'round','paint-order':'stroke'}),'FIESTAS');
+ t(W({fill:'#FFFFFF',opacity:.28,'clip-path':'url(#gloss)'}),'FIESTAS');
+ [[268,392,16],[655,380,13],[930,470,12]].forEach(([x,y,s])=>el('path',{d:`M${x} ${y-s} L${x+s*.2} ${y-s*.2} L${x+s} ${y} L${x+s*.2} ${y+s*.2} L${x} ${y+s} L${x-s*.2} ${y+s*.2} L${x-s} ${y} L${x-s*.2} ${y-s*.2}Z`,fill:'#FFFFFF',filter:'url(#glow)'},P));
  // Felices script
  t({x:600,y:338,'text-anchor':'middle','font-family':'Playball','font-size':172,fill:'#FFFFFF',opacity:.35,filter:'url(#soft)'},'Felices');
  t({x:600,y:338,'text-anchor':'middle','font-family':'Playball','font-size':172,fill:'#FFFFFF'},'Felices');
