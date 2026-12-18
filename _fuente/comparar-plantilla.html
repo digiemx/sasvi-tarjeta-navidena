@@ -15,16 +15,17 @@ header p{margin:6px 0 0;color:#4A5B6E;font-size:14px}
 iframe{width:640px;max-width:100%;border:0;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(26,61,102,.18)}
 button{margin-top:22px;border:0;border-radius:40px;padding:16px 34px;font:700 15px 'Plus Jakarta Sans',Arial,sans-serif;color:#fff;background:#ED7523;cursor:pointer;box-shadow:0 8px 20px rgba(237,117,35,.35);transition:transform .15s}
 button:hover{transform:translateY(-2px)}
+.cod{margin-top:12px;font-size:13px;color:#4A5B6E;text-decoration:underline}
 button.ok{background:#3F8F3A;box-shadow:0 8px 20px rgba(63,143,58,.35)}
 </style></head><body>
-<header><h1>Tarjeta navideña SASVI EHS</h1><p>Dos propuestas para elegir. Cada botón copia el HTML listo para pegar en el correo.</p></header>
+<header><h1>Tarjeta navideña SASVI EHS</h1><p>Dos propuestas para elegir. Cada botón copia la tarjeta lista para pegar en un correo de Gmail.</p></header>
 <div class="grid">
  <div class="col"><h2>VERSIÓN <span>A</span></h2>
   <iframe id="fa" scrolling="no"></iframe>
-  <button data-k="a">Copiar HTML de la versión A</button></div>
+  <button data-k="a" data-f="fa">Copiar tarjeta A para Gmail</button><a class="cod" data-k="a" href="#">o copiar el código HTML</a></div>
  <div class="col"><h2>VERSIÓN <span>B</span></h2>
   <iframe id="fb" scrolling="no"></iframe>
-  <button data-k="b">Copiar HTML de la versión B</button></div>
+  <button data-k="b" data-f="fb">Copiar tarjeta B para Gmail</button><a class="cod" data-k="b" href="#">o copiar el código HTML</a></div>
 </div>
 <script>
 /*DATOS*/
@@ -33,9 +34,15 @@ document.getElementById("fa").srcdoc=HTML.a;document.getElementById("fb").srcdoc
 function fit(f){try{const d=f.contentDocument;const t=d.body.querySelector('table');f.style.height=(t?t.getBoundingClientRect().height:d.body.scrollHeight)+'px'}catch(e){f.style.height='3000px'}}
 document.querySelectorAll('iframe').forEach(f=>{f.addEventListener('load',()=>{fit(f);setTimeout(()=>fit(f),800);setTimeout(()=>fit(f),2500)})});
 window.addEventListener('resize',()=>document.querySelectorAll('iframe').forEach(fit));
+function aviso(el,ok,t){const o=el.textContent;el.textContent=ok?'✓ '+t:'No se pudo copiar';el.classList.toggle('ok',ok);setTimeout(()=>{el.textContent=o;el.classList.remove('ok')},2400)}
+// Copia la tarjeta ya dibujada (texto enriquecido), como seleccionarla y copiarla: Gmail la pega con imágenes
 document.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{
- const t=b.textContent;const html=HTML[b.dataset.k];
- let ok=false;try{await navigator.clipboard.writeText(html);ok=true}catch(e){}
- if(!ok){const a=document.createElement('textarea');a.value=html;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}
- b.textContent=ok?'✓ Copiado':'No se pudo copiar';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},2200)}));
+ const html=HTML[b.dataset.k];let ok=false;
+ try{await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([html],{type:'text/html'}),'text/plain':new Blob(['Tarjeta navideña SASVI EHS'],{type:'text/plain'})})]);ok=true}catch(e){}
+ if(!ok){try{const box=document.createElement("div");box.contentEditable="true";box.style.cssText="position:fixed;left:-9999px;top:0;width:640px";box.innerHTML=html;document.body.appendChild(box);const r=document.createRange();r.selectNodeContents(box);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);ok=document.execCommand("copy");sel.removeAllRanges();box.remove()}catch(e){}}
+ aviso(b,ok,'Copiada: pégala en Gmail')}));
+document.querySelectorAll('a.cod').forEach(a=>a.addEventListener('click',async ev=>{ev.preventDefault();const html=HTML[a.dataset.k];let ok=false;
+ try{await navigator.clipboard.writeText(html);ok=true}catch(e){}
+ if(!ok){const t=document.createElement('textarea');t.value=html;document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}
+ aviso(a,ok,'Código copiado')}));
 </script></body></html>
