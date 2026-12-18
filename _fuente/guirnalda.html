@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style></head><body>
+<svg id="s" width="1000" height="150" viewBox="0 0 1000 150" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <radialGradient id="bo" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFD2A8"/><stop offset=".4" stop-color="#ED7523"/><stop offset="1" stop-color="#9C4210"/></radialGradient>
+ <radialGradient id="bb" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#8DB6E6"/><stop offset=".45" stop-color="#2D63A0"/><stop offset="1" stop-color="#102C4D"/></radialGradient>
+ <radialGradient id="bw" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#E3EAF2"/><stop offset="1" stop-color="#9DB0C4"/></radialGradient>
+ <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<g id="g"></g>
+</svg>
+<script>
+const NS='http://www.w3.org/2000/svg';let sd=5;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const G=document.getElementById('g');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||G).appendChild(e);return e}
+// recorrido de la guirnalda: dos caídas suaves sobre el borde superior del marco
+const path=el('path',{d:'M20 40 C 180 40 320 92 500 70 C 680 92 820 40 980 40',fill:'none'});
+const L=path.getTotalLength();
+const greens=['#1E5A2A','#2C7334','#3F8F3A','#4FA046','#5DAE4A'];
+// mechones de pino en capas (atrás oscuros, adelante claros)
+for(let layer=0;layer<3;layer++){for(let i=0;i<=90;i++){const p=path.getPointAtLength(i/90*L);
+ const n=5;for(let k=0;k<n;k++){const a=(-90+(k-(n-1)/2)*38+(r()-.5)*20)*Math.PI/180;const len=28+r()*12-layer*4;
+  const c=greens[Math.min(4,layer+((r()*2)|0))];
+  el('path',{d:`M${p.x} ${p.y} q ${Math.cos(a+.3)*len*.5} ${Math.sin(a+.3)*len*.5} ${Math.cos(a)*len} ${Math.sin(a)*len}`,stroke:c,'stroke-width':6-layer,'stroke-linecap':'round',fill:'none'});
+  el('path',{d:`M${p.x} ${p.y} q ${Math.cos(-a+.3)*len*.5} ${-Math.sin(-a+.3)*len*.5*-1} ${Math.cos(-a)*len} ${-Math.sin(-a)*len*-1}`,stroke:c,'stroke-width':6-layer,'stroke-linecap':'round',fill:'none',transform:`rotate(180 ${p.x} ${p.y})`,opacity:.9});}}}
+// lucecitas cálidas sobre el pino
+for(let i=1;i<14;i++){const p=path.getPointAtLength(i/14*L);const y=p.y+(i%2?-3:4);
+ el('circle',{cx:p.x,cy:y,r:9,fill:'#FFE2A0',opacity:.55,filter:'url(#soft)'});el('circle',{cx:p.x,cy:y,r:3.5,fill:'#FFF6DC'});}
+// esferas colgando en las caídas
+function ball(x,y0,len,R,f){el('line',{x1:x,y1:y0,x2:x,y2:y0+len,stroke:'#B9C6D4','stroke-width':1.5});el('rect',{x:x-R*.3,y:y0+len-4,width:R*.6,height:7,rx:2,fill:'#D8B46A'});
+ el('circle',{cx:x,cy:y0+len+R,r:R,fill:f});el('ellipse',{cx:x-R*.35,cy:y0+len+R*.6,rx:R*.25,ry:R*.15,fill:'#fff',opacity:.7,transform:`rotate(-30 ${x-R*.35} ${y0+len+R*.6})`})}
+ball(250,62,14,14,'url(#bo)');ball(360,78,22,12,'url(#bw)');ball(640,78,22,12,'url(#bb)');ball(750,62,14,14,'url(#bo)');
+// moño central de acebo
+function holly(x,y,s,flip){const gg=el('g',{transform:`translate(${x} ${y}) scale(${flip?-s:s} ${s})`});
+ const leaf='M0 0 C 14 -10 30 -6 40 -18 C 44 -8 56 -6 62 -14 C 64 -2 74 2 84 -2 C 76 10 64 16 52 18 C 40 20 18 16 0 0Z';
+ el('path',{d:leaf,fill:'#3F8F3A'},gg);el('path',{d:'M0 0 C 30 4 56 8 84 -2',fill:'none',stroke:'#1E5A2A','stroke-width':3},gg);
+ el('path',{d:leaf,fill:'#5DAE4A',transform:'rotate(-35) scale(.85)'},gg);el('path',{d:'M0 0 C 30 4 56 8 84 -2',fill:'none',stroke:'#2C7334','stroke-width':3,transform:'rotate(-35) scale(.85)'},gg)}
+holly(490,74,1.25,true);holly(510,74,1.25,false);
+[[487,84,'#ED7523'],[513,84,'#E8482B'],[500,66,'#ED7523']].forEach(([a,b,c])=>{el('circle',{cx:a,cy:b,r:13,fill:c});el('circle',{cx:a-3,cy:b-4,r:3,fill:'#fff',opacity:.7})});
+// remates en las puntas
+[[20,40],[980,40]].forEach(([x,y])=>{el('circle',{cx:x,cy:y,r:9,fill:'#ED7523'});el('circle',{cx:x-3,cy:y-3,r:2.5,fill:'#fff',opacity:.7})});
+</script></body></html>

@@ -11,8 +11,8 @@ function flake(x,y,s,c){const g=el('g',{transform:`translate(${x} ${y})`,stroke:
 function star(x,y,s,c){el('path',{d:`M${x} ${y-s} L${x+s*.22} ${y-s*.22} L${x+s} ${y} L${x+s*.22} ${y+s*.22} L${x} ${y+s} L${x-s*.22} ${y+s*.22} L${x-s} ${y} L${x-s*.22} ${y-s*.22}Z`,fill:c})}
 // cada motivo se repite en las esquinas para que el mosaico empate sin cortes
 const pos=(x,y,f)=>[[0,0],[140,0],[0,140],[140,140]].forEach(([a,b])=>f(x+a- (x>70?140:0)*0 ,y+b));
-if(q==='copos'){[[35,35],[105,105]].forEach(([x,y])=>{for(const ox of[0,-140,140])for(const oy of[0,-140,140])flake(x+ox,y+oy,11,'#E3EAF2')});
- [[105,35],[35,105]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:2.2,fill:'#E6ECF3'}))}
-if(q==='estrellas'){[[35,35],[105,105]].forEach(([x,y])=>star(x,y,9,'#FBE3CF'));[[105,35],[35,105]].forEach(([x,y])=>star(x,y,5,'#E6ECF3'))}
-if(q==='esferas'){[[35,35,'#FBE3CF'],[105,105,'#DCEBD5']].forEach(([x,y,c])=>{el('line',{x1:x,y1:y-14,x2:x,y2:y-8,stroke:'#E3EAF2','stroke-width':1.5});el('rect',{x:x-3,y:y-10,width:6,height:4,rx:1,fill:'#E3EAF2'});el('circle',{cx:x,cy:y,r:7,fill:c})});[[105,35],[35,105]].forEach(([x,y])=>star(x,y,4,'#E6ECF3'))}
+if(q==='copos'){[[35,35],[105,105]].forEach(([x,y])=>{for(const ox of[0,-140,140])for(const oy of[0,-140,140])flake(x+ox,y+oy,8,'#EEF2F7')});
+ [[105,35],[35,105]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:2.2,fill:'#F0F3F7'}))}
+if(q==='estrellas'){[[35,35],[105,105]].forEach(([x,y])=>star(x,y,6,'#FCEFE4'));[[105,35],[35,105]].forEach(([x,y])=>star(x,y,5,'#F0F3F7'))}
+if(q==='esferas'){[[35,35,'#FCEFE4'],[105,105,'#EAF3E5']].forEach(([x,y,c])=>{el('line',{x1:x,y1:y-14,x2:x,y2:y-8,stroke:'#EEF2F7','stroke-width':1.5});el('rect',{x:x-3,y:y-10,width:6,height:4,rx:1,fill:'#EEF2F7'});el('circle',{cx:x,cy:y,r:5,fill:c})});[[105,35],[35,105]].forEach(([x,y])=>star(x,y,4,'#F0F3F7'))}
 </script></body></html>
