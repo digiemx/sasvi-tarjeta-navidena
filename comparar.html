@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SASVI · Tarjetas navideñas A y B</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#E9EEF4;font-family:'Plus Jakarta Sans',Arial,sans-serif;color:#1A3D66}
+header{text-align:center;padding:32px 20px 8px}
+header h1{margin:0;font-size:26px;font-weight:800}
+header p{margin:6px 0 0;color:#4A5B6E;font-size:14px}
+.grid{display:flex;gap:40px;justify-content:center;align-items:flex-start;flex-wrap:wrap;padding:28px 20px 60px}
+.col{width:640px;max-width:100%;display:flex;flex-direction:column;align-items:center}
+.col h2{margin:0 0 14px;font-size:16px;font-weight:800;letter-spacing:3px}
+.col h2 span{color:#ED7523}
+iframe{width:640px;max-width:100%;border:0;border-radius:18px;background:#fff;box-shadow:0 20px 50px rgba(26,61,102,.18)}
+button{margin-top:22px;border:0;border-radius:40px;padding:16px 34px;font:700 15px 'Plus Jakarta Sans',Arial,sans-serif;color:#fff;background:#ED7523;cursor:pointer;box-shadow:0 8px 20px rgba(237,117,35,.35);transition:transform .15s}
+button:hover{transform:translateY(-2px)}
+button.ok{background:#3F8F3A;box-shadow:0 8px 20px rgba(63,143,58,.35)}
+</style></head><body>
+<header><h1>Tarjeta navideña SASVI EHS</h1><p>Dos propuestas para elegir. Cada botón copia el HTML listo para pegar en el correo.</p></header>
+<div class="grid">
+ <div class="col"><h2>VERSIÓN <span>A</span></h2>
+  <iframe id="fa" src="tarjeta-navidena-sasvi-para-copiar.html" scrolling="no"></iframe>
+  <button data-src="tarjeta-navidena-sasvi-para-copiar.html">Copiar HTML de la versión A</button></div>
+ <div class="col"><h2>VERSIÓN <span>B</span></h2>
+  <iframe id="fb" src="version-b/tarjeta-navidena-sasvi-b-para-copiar.html" scrolling="no"></iframe>
+  <button data-src="version-b/tarjeta-navidena-sasvi-b-para-copiar.html">Copiar HTML de la versión B</button></div>
+</div>
+<script>
+// cada iframe toma la altura completa de su correo
+function fit(f){try{const d=f.contentDocument;const t=d.body.querySelector('table');f.style.height=(t?t.getBoundingClientRect().height:d.body.scrollHeight)+'px'}catch(e){f.style.height='3000px'}}
+document.querySelectorAll('iframe').forEach(f=>{f.addEventListener('load',()=>{fit(f);setTimeout(()=>fit(f),800);setTimeout(()=>fit(f),2500)})});
+window.addEventListener('resize',()=>document.querySelectorAll('iframe').forEach(fit));
+document.querySelectorAll('button').forEach(b=>b.addEventListener('click',async()=>{
+ const t=b.textContent;const html=await (await fetch(b.dataset.src,{cache:'no-store'})).text();
+ let ok=false;try{await navigator.clipboard.writeText(html);ok=true}catch(e){}
+ if(!ok){const a=document.createElement('textarea');a.value=html;document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}
+ b.textContent=ok?'✓ Copiado':'No se pudo copiar';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent=t;b.classList.remove('ok')},2200)}));
+</script></body></html>

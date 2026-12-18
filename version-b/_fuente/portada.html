@@ -11,8 +11,8 @@
 <rect width="1200" height="1000" fill="url(#sky)"/>
 <g id="flakes"></g>
 <g id="orn"></g>
-<text x="600" y="800" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="500" font-size="128" fill="#1A3D66" letter-spacing="-2">Feliz Navidad</text>
-<text x="600" y="890" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="38" fill="#ED7523" letter-spacing="12">Y PRÓSPERO 2027</text>
+<text x="600" y="780" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="500" font-size="128" fill="#1A3D66" letter-spacing="-2">Feliz Navidad</text>
+<text x="600" y="852" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="38" fill="#ED7523" letter-spacing="12">Y PRÓSPERO 2027</text>
 </svg>
 <script>
 const NS='http://www.w3.org/2000/svg';let sd=23;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -27,24 +27,32 @@ const O=document.getElementById('orn');
 function grad(id,c0,c1,c2){const g=el('radialGradient',{id,cx:'34%',cy:'30%',r:'75%'},D);
  el('stop',{offset:0,'stop-color':c0},g);el('stop',{offset:.45,'stop-color':c1},g);el('stop',{offset:1,'stop-color':c2},g)}
 grad('go','#FFC896','#ED7523','#A9480E');grad('gn','#6E9BD0','#1F4A7C','#0D2440');grad('gg','#9ED27C','#3F8F3A','#1D5228');
-function bauble(x,top,len,R,fill,icon){const cy=top+len+R+28;
- el('line',{x1:x,y1:top,x2:x,y2:top+len,stroke:'#B4C3D3','stroke-width':3},O);
- // lazo arriba
- el('path',{d:`M${x} ${top+len-2} c -12 -14 -12 -26 0 -26 c 12 0 12 12 0 26z`,fill:'none',stroke:'#D2A85C','stroke-width':4},O);
- // sombra en el "cielo"
- el('ellipse',{cx:x+18,cy:cy+R*.15,rx:R*.95,ry:R*.95,fill:'#7F98B3',opacity:.25,filter:'url(#sh)'},O);
- // tapa
- el('rect',{x:x-R*.24,y:top+len,width:R*.48,height:34,rx:6,fill:'#D2A85C'},O);
- el('rect',{x:x-R*.24,y:top+len+6,width:R*.48,height:5,fill:'#B88E44'},O);
- el('rect',{x:x-R*.24,y:top+len+18,width:R*.48,height:5,fill:'#B88E44'},O);
- el('circle',{cx:x,cy,r:R,fill:fill},O);
- // franja decorativa
- el('path',{d:`M${x-R*.98} ${cy+R*.05} Q ${x} ${cy+R*.32} ${x+R*.98} ${cy+R*.05}`,fill:'none',stroke:'#FFFFFF','stroke-width':3,opacity:.5},O);
- el('path',{d:`M${x-R*.9} ${cy+R*.38} Q ${x} ${cy+R*.66} ${x+R*.9} ${cy+R*.38}`,fill:'none',stroke:'#FFFFFF','stroke-width':2,opacity:.35},O);
- // brillo
- el('ellipse',{cx:x-R*.42,cy:cy-R*.45,rx:R*.22,ry:R*.12,fill:'#FFFFFF',opacity:.75,transform:`rotate(-35 ${x-R*.42} ${cy-R*.45})`},O);
- el('circle',{cx:x-R*.62,cy:cy-R*.16,r:R*.05,fill:'#FFFFFF',opacity:.7},O);
- icon(x,cy-R*.18,R*.42)}
+function bauble(x,top,len,R,fill,icon){const capY=top+len+14,cy=capY+30+R*.96;
+ // cinta de raso desde el dosel, con moño donde se ata
+ el('path',{d:`M${x} ${top} V ${capY-8}`,stroke:'#D2A85C','stroke-width':4},O);
+ el('path',{d:`M${x} ${top+8} c -26 -16 -30 8 -4 6 M${x} ${top+8} c 26 -16 30 8 4 6`,fill:'#ED7523',stroke:'#C85F17','stroke-width':2},O);
+ el('path',{d:`M${x-3} ${top+12} l -8 22 M${x+3} ${top+12} l 8 22`,stroke:'#ED7523','stroke-width':5,'stroke-linecap':'round'},O);
+ el('circle',{cx:x,cy:top+9,r:5,fill:'#C85F17'},O);
+ // sombra suave proyectada
+ el('ellipse',{cx:x+14,cy:cy+R*.1,rx:R*.96,ry:R*.96,fill:'#6F88A6',opacity:.22,filter:'url(#sh)'},O);
+ // argolla y tapa dorada acanalada
+ el('circle',{cx:x,cy:capY-6,r:8,fill:'none',stroke:'#C9A050','stroke-width':4},O);
+ el('path',{d:`M${x-R*.22} ${capY} h ${R*.44} l 3 30 h ${-R*.44-6} z`,fill:'#D9B467'},O);
+ for(let k=-2;k<=2;k++)el('line',{x1:x+k*R*.08,y1:capY+3,x2:x+k*R*.085,y2:capY+28,stroke:'#B48A3E','stroke-width':2},O);
+ el('rect',{x:x-R*.25,y:capY+26,width:R*.5,height:6,rx:3,fill:'#B48A3E'},O);
+ // cuerpo
+ el('circle',{cx:x,cy,r:R,fill},O);
+ el('circle',{cx:x,cy,r:R*.96,fill:'none',stroke:'#000',opacity:.12,'stroke-width':R*.08},O);
+ // medallón central perfectamente centrado
+ el('circle',{cx:x,cy,r:R*.5,fill:'#FFFFFF',opacity:.14},O);
+ el('circle',{cx:x,cy,r:R*.5,fill:'none',stroke:'#F2D7A0','stroke-width':3},O);
+ el('circle',{cx:x,cy,r:R*.58,fill:'none',stroke:'#F2D7A0','stroke-width':2,'stroke-dasharray':'1.5 9','stroke-linecap':'round'},O);
+ // puntos dorados a los lados
+ [-1,1].forEach(d=>{el('circle',{cx:x+d*R*.76,cy,r:R*.035,fill:'#F2D7A0'},O)});
+ // brillo y reflejo
+ el('ellipse',{cx:x-R*.46,cy:cy-R*.5,rx:R*.2,ry:R*.09,fill:'#FFFFFF',opacity:.7,transform:`rotate(-40 ${x-R*.46} ${cy-R*.5})`},O);
+ el('path',{d:`M${x+R*.55} ${cy+R*.55} A ${R*.8} ${R*.8} 0 0 1 ${x-R*.2} ${cy+R*.8}`,fill:'none',stroke:'#FFFFFF','stroke-width':3,opacity:.25,'stroke-linecap':'round'},O);
+ icon(x,cy,R*.36)}
 // íconos de línea blanca
 function helmet(x,y,s){const g=el('g',{transform:`translate(${x} ${y}) scale(${s/50})`,fill:'none',stroke:'#FFFFFF','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},O);
  el('path',{d:'M-40 14 C -40 -24 -20 -40 0 -40 C 20 -40 40 -24 40 14'},g);el('path',{d:'M-52 16 H52'},g);el('path',{d:'M-8 -38 V12 M8 -38 V12'},g)}
@@ -53,11 +61,23 @@ function leaf(x,y,s){const g=el('g',{transform:`translate(${x} ${y}) scale(${s/5
 function gear(x,y,s){const g=el('g',{transform:`translate(${x} ${y}) scale(${s/50})`,fill:'none',stroke:'#FFFFFF','stroke-width':6,'stroke-linejoin':'round'},O);
  let d='';const n=8,R=42;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2;const rr=i%2?R*.8:R;const a2=a+Math.PI/(n*2);d+=(i?'L':'M')+(rr*Math.cos(a)).toFixed(1)+' '+(rr*Math.sin(a)).toFixed(1)+'L'+(rr*Math.cos(a2)).toFixed(1)+' '+(rr*Math.sin(a2)).toFixed(1)}
  el('path',{d:d+'Z'},g);el('circle',{r:14},g)}
-bauble(300,0,250,128,'url(#gg)',leaf);
-bauble(600,0,150,168,'url(#go)',helmet);
-bauble(900,0,300,118,'url(#gn)',gear);
-// ramita de pino superior (borde)
-const P=el('g',{},O);
-for(let i=0;i<=120;i++){const x=i*10,y=8+Math.sin(i*.5)*4;for(let k=0;k<4;k++){const a=(70+k*14+(r()-.5)*20)*Math.PI/180;const len=26+r()*16;
- el('path',{d:`M${x} ${y} q ${Math.cos(a)*len*.4+6} ${Math.sin(a)*len*.5} ${Math.cos(a)*len} ${Math.sin(a)*len}`,stroke:['#1E5A2A','#2C7334','#3F8F3A','#5DAE4A'][k],'stroke-width':5,'stroke-linecap':'round',fill:'none'},P)}}
+bauble(300,64,170,128,'url(#gg)',leaf);
+bauble(600,64,70,168,'url(#go)',helmet);
+bauble(900,64,210,118,'url(#gn)',gear);
+// dosel superior: festón azul marino con bordado y estrellas (reemplaza el pino)
+const T=el('g',{});S.insertBefore(T,O);
+let dd='M0 0 H1200 V70';for(let i=0;i<12;i++){const x0=1200-i*100;dd+=` Q ${x0-50} 120 ${x0-100} 70`}dd+=' Z';
+el('path',{d:dd,fill:'#0F2A47',transform:'translate(0 6)',opacity:.18,filter:'url(#sh)'},T);
+el('path',{d:dd,fill:'#1A3D66'},T);
+let ds='M0 58';for(let i=0;i<12;i++){const x0=i*100;ds+=` Q ${x0+50} 106 ${x0+100} 58`}
+el('path',{d:ds,fill:'none',stroke:'#D2A85C','stroke-width':2.5,'stroke-dasharray':'2 8','stroke-linecap':'round'},T);
+for(let i=0;i<=12;i++){const x=i*100;el('circle',{cx:x,cy:70,r:6,fill:'#D2A85C'},T)}
+function st(p,x,y,s,c,o){el('path',{d:`M${x} ${y-s} L${x+s*.22} ${y-s*.22} L${x+s} ${y} L${x+s*.22} ${y+s*.22} L${x} ${y+s} L${x-s*.22} ${y+s*.22} L${x-s} ${y} L${x-s*.22} ${y-s*.22}Z`,fill:c,opacity:o||1},p)}
+for(let i=0;i<12;i++)st(T,i*100+50,40,8,'#FFFFFF',.85);
+// estrellas doradas y destellos alrededor de las esferas
+[[140,520,16],[470,620,10],[760,600,12],[1080,560,16],[180,260,10],[1040,250,12],[430,140,8],[780,150,8]].forEach(([x,y,s])=>st(O,x,y,s,'#E0B562'));
+// colinas nevadas al pie
+const H=el('g',{});S.insertBefore(H,S.querySelector('text'));
+el('path',{d:'M0 1000 V900 C 200 840 380 870 600 880 C 820 890 1000 830 1200 870 V1000Z',fill:'#DCE7F2'},H);
+el('path',{d:'M0 1000 V950 C 260 900 460 940 640 935 C 860 930 1020 905 1200 930 V1000Z',fill:'#FFFFFF'},H);
 </script></body></html>

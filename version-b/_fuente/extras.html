@@ -42,7 +42,7 @@ let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
 // pino en las esquinas superiores
 function sprig(cx,cy,dir){for(let i=0;i<46;i++){const t=i/45,x=cx+dir*t*230,y=cy+Math.sin(t*3)*8;for(let k=0;k<3;k++){const a=(dir>0?60:120)+(k-1)*35+(r()-.5)*20;const L=22+r()*12;const ar=a*Math.PI/180;
  el('pine','path',{d:`M${x} ${y} l ${Math.cos(ar)*L} ${Math.sin(ar)*L}`,stroke:['#1E5A2A','#2C7334','#4FA046'][k],'stroke-width':5,'stroke-linecap':'round'})}}}
-sprig(-10,-6,1);sprig(1050,-6,-1);
+for(let i=0;i<11;i++){const x=i*104;el('pine','path',{d:'M'+x+' 0 Q '+(x+52)+' 70 '+(x+104)+' 0 Z',fill:'#1A3D66'});el('pine','circle',{cx:x,cy:4,r:5,fill:'#D2A85C'})}
 // esferas en las esquinas
 function orn(x,y,R,c0,c1){const id='g'+x;const d=document.querySelector('#banda defs');const g=document.createElementNS(NS,'radialGradient');g.id=id;g.setAttribute('cx','35%');g.setAttribute('cy','30%');g.setAttribute('r','75%');
  [[0,c0],[1,c1]].forEach(([o,c])=>{const s=document.createElementNS(NS,'stop');s.setAttribute('offset',o);s.setAttribute('stop-color',c);g.appendChild(s)});d.appendChild(g);
