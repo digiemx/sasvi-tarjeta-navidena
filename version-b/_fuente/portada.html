@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500;1,9..144,600&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;width:1200px;height:1000px;overflow:hidden;background:#F3F7FB}svg{display:block}</style></head><body>
+<svg id="s" width="1200" height="1000" viewBox="0 0 1200 1000" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4EDF6"/><stop offset=".7" stop-color="#F4F8FC"/><stop offset="1" stop-color="#FFFFFF"/></linearGradient>
+ <filter id="b20" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="20"/></filter>
+ <filter id="sh" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+</defs>
+<rect width="1200" height="1000" fill="url(#sky)"/>
+<g id="flakes"></g>
+<g id="orn"></g>
+<text x="600" y="800" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="500" font-size="128" fill="#1A3D66" letter-spacing="-2">Feliz Navidad</text>
+<text x="600" y="890" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="38" fill="#ED7523" letter-spacing="12">Y PRÓSPERO 2027</text>
+</svg>
+<script>
+const NS='http://www.w3.org/2000/svg';let sd=23;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+const S=document.getElementById('s'),D=S.querySelector('defs');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||S).appendChild(e);return e}
+// copos suaves
+const F=document.getElementById('flakes');
+for(let i=0;i<70;i++)el('circle',{cx:r()*1200,cy:r()*900,r:2+r()*4,fill:'#FFFFFF',opacity:.9},F);
+for(let i=0;i<60;i++)el('circle',{cx:r()*1200,cy:r()*900,r:1.5+r()*2.5,fill:'#C9D7E6',opacity:.6},F);
+// esferas colgantes
+const O=document.getElementById('orn');
+function grad(id,c0,c1,c2){const g=el('radialGradient',{id,cx:'34%',cy:'30%',r:'75%'},D);
+ el('stop',{offset:0,'stop-color':c0},g);el('stop',{offset:.45,'stop-color':c1},g);el('stop',{offset:1,'stop-color':c2},g)}
+grad('go','#FFC896','#ED7523','#A9480E');grad('gn','#6E9BD0','#1F4A7C','#0D2440');grad('gg','#9ED27C','#3F8F3A','#1D5228');
+function bauble(x,top,len,R,fill,icon){const cy=top+len+R+28;
+ el('line',{x1:x,y1:top,x2:x,y2:top+len,stroke:'#B4C3D3','stroke-width':3},O);
+ // lazo arriba
+ el('path',{d:`M${x} ${top+len-2} c -12 -14 -12 -26 0 -26 c 12 0 12 12 0 26z`,fill:'none',stroke:'#D2A85C','stroke-width':4},O);
+ // sombra en el "cielo"
+ el('ellipse',{cx:x+18,cy:cy+R*.15,rx:R*.95,ry:R*.95,fill:'#7F98B3',opacity:.25,filter:'url(#sh)'},O);
+ // tapa
+ el('rect',{x:x-R*.24,y:top+len,width:R*.48,height:34,rx:6,fill:'#D2A85C'},O);
+ el('rect',{x:x-R*.24,y:top+len+6,width:R*.48,height:5,fill:'#B88E44'},O);
+ el('rect',{x:x-R*.24,y:top+len+18,width:R*.48,height:5,fill:'#B88E44'},O);
+ el('circle',{cx:x,cy,r:R,fill:fill},O);
+ // franja decorativa
+ el('path',{d:`M${x-R*.98} ${cy+R*.05} Q ${x} ${cy+R*.32} ${x+R*.98} ${cy+R*.05}`,fill:'none',stroke:'#FFFFFF','stroke-width':3,opacity:.5},O);
+ el('path',{d:`M${x-R*.9} ${cy+R*.38} Q ${x} ${cy+R*.66} ${x+R*.9} ${cy+R*.38}`,fill:'none',stroke:'#FFFFFF','stroke-width':2,opacity:.35},O);
+ // brillo
+ el('ellipse',{cx:x-R*.42,cy:cy-R*.45,rx:R*.22,ry:R*.12,fill:'#FFFFFF',opacity:.75,transform:`rotate(-35 ${x-R*.42} ${cy-R*.45})`},O);
+ el('circle',{cx:x-R*.62,cy:cy-R*.16,r:R*.05,fill:'#FFFFFF',opacity:.7},O);
+ icon(x,cy-R*.18,R*.42)}
+// íconos de línea blanca
+function helmet(x,y,s){const g=el('g',{transform:`translate(${x} ${y}) scale(${s/50})`,fill:'none',stroke:'#FFFFFF','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},O);
+ el('path',{d:'M-40 14 C -40 -24 -20 -40 0 -40 C 20 -40 40 -24 40 14'},g);el('path',{d:'M-52 16 H52'},g);el('path',{d:'M-8 -38 V12 M8 -38 V12'},g)}
+function leaf(x,y,s){const g=el('g',{transform:`translate(${x} ${y}) scale(${s/50}) rotate(20)`,fill:'none',stroke:'#FFFFFF','stroke-width':6,'stroke-linecap':'round','stroke-linejoin':'round'},O);
+ el('path',{d:'M0 44 C -38 10 -26 -36 0 -46 C 26 -36 38 10 0 44Z'},g);el('path',{d:'M0 40 V-30 M0 4 L-16 -10 M0 -12 L14 -24'},g)}
+function gear(x,y,s){const g=el('g',{transform:`translate(${x} ${y}) scale(${s/50})`,fill:'none',stroke:'#FFFFFF','stroke-width':6,'stroke-linejoin':'round'},O);
+ let d='';const n=8,R=42;for(let i=0;i<n*2;i++){const a=i/(n*2)*Math.PI*2;const rr=i%2?R*.8:R;const a2=a+Math.PI/(n*2);d+=(i?'L':'M')+(rr*Math.cos(a)).toFixed(1)+' '+(rr*Math.sin(a)).toFixed(1)+'L'+(rr*Math.cos(a2)).toFixed(1)+' '+(rr*Math.sin(a2)).toFixed(1)}
+ el('path',{d:d+'Z'},g);el('circle',{r:14},g)}
+bauble(300,0,250,128,'url(#gg)',leaf);
+bauble(600,0,150,168,'url(#go)',helmet);
+bauble(900,0,300,118,'url(#gn)',gear);
+// ramita de pino superior (borde)
+const P=el('g',{},O);
+for(let i=0;i<=120;i++){const x=i*10,y=8+Math.sin(i*.5)*4;for(let k=0;k<4;k++){const a=(70+k*14+(r()-.5)*20)*Math.PI/180;const len=26+r()*16;
+ el('path',{d:`M${x} ${y} q ${Math.cos(a)*len*.4+6} ${Math.sin(a)*len*.5} ${Math.cos(a)*len} ${Math.sin(a)*len}`,stroke:['#1E5A2A','#2C7334','#3F8F3A','#5DAE4A'][k],'stroke-width':5,'stroke-linecap':'round',fill:'none'},P)}}
+</script></body></html>

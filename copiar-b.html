@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Copiar tarjeta SASVI (B)</title>
+<style>
+body{margin:0;background:#0B1E33;font-family:system-ui,sans-serif}
+iframe{display:block;width:100%;height:calc(100vh - 92px);border:0}
+.barra{position:fixed;left:0;right:0;bottom:0;height:92px;background:#FFFFFF;display:flex;align-items:center;justify-content:center;gap:16px;box-shadow:0 -6px 20px rgba(0,0,0,.25)}
+button{font:700 17px system-ui,sans-serif;color:#fff;background:#ED7523;border:0;border-radius:30px;padding:16px 34px;cursor:pointer}
+button:hover{background:#D9651A}
+#msg{font-size:15px;color:#1A3D66;min-width:220px}
+</style></head><body>
+<iframe src="version-b/tarjeta-navidena-sasvi-b-para-copiar.html"></iframe>
+<div class="barra"><button id="b">Copiar HTML del correo</button><span id="msg"></span></div>
+<script>
+document.getElementById('b').onclick=async()=>{const m=document.getElementById('msg');
+ try{const t=await (await fetch('version-b/tarjeta-navidena-sasvi-b-para-copiar.html',{cache:'no-store'})).text();
+  let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(_){}
+  if(!ok){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();ok=document.execCommand('copy');a.remove()}
+  if(!ok)throw new Error('el navegador no dio permiso');
+  m.textContent='✓ Copiado. Pégalo en tu herramienta de correo.';}
+ catch(e){m.textContent='No se pudo copiar: '+e.message}};
+</script></body></html>
