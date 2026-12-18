@@ -4,4 +4,4 @@ const A=fs.readFileSync(p.join(R,'tarjeta-navidena-sasvi-para-copiar.html'),'utf
 const B=fs.readFileSync(p.join(R,'version-b/tarjeta-navidena-sasvi-b-para-copiar.html'),'utf8');
 let s=fs.readFileSync(p.join(__dirname,'comparar-plantilla.html'),'utf8');
 s=s.replace('/*DATOS*/','const HTML='+JSON.stringify({a:A,b:B}).replace(/<\//g,'<\\/')+';');
-fs.writeFileSync(p.join(R,'comparar.html'),s);console.log('ok',s.length);
+fs.writeFileSync(p.join(R,'tarjetas-navidenas-email-SASVI.html'),s);console.log('ok',s.length);
