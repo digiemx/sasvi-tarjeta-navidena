@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#FFFFFF}svg{display:block}</style></head><body>
+<svg id="s" width="140" height="140" xmlns="http://www.w3.org/2000/svg"><rect width="140" height="140" fill="#FFFFFF"/></svg>
+<script>
+const NS='http://www.w3.org/2000/svg';const S=document.getElementById('s');
+function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);(p||S).appendChild(e);return e}
+const q=location.hash.slice(1);
+function flake(x,y,s,c){const g=el('g',{transform:`translate(${x} ${y})`,stroke:c,'stroke-width':1.6,'stroke-linecap':'round',fill:'none'});
+ for(let k=0;k<3;k++){const a=k*60;el('line',{x1:-s,y1:0,x2:s,y2:0,transform:`rotate(${a})`},g);
+  for(const d of[-1,1])el('path',{d:`M${d*s*.55} 0 l${d*s*.28} ${-s*.28} M${d*s*.55} 0 l${d*s*.28} ${s*.28}`,transform:`rotate(${a})`},g)}}
+function star(x,y,s,c){el('path',{d:`M${x} ${y-s} L${x+s*.22} ${y-s*.22} L${x+s} ${y} L${x+s*.22} ${y+s*.22} L${x} ${y+s} L${x-s*.22} ${y+s*.22} L${x-s} ${y} L${x-s*.22} ${y-s*.22}Z`,fill:c})}
+// cada motivo se repite en las esquinas para que el mosaico empate sin cortes
+const pos=(x,y,f)=>[[0,0],[140,0],[0,140],[140,140]].forEach(([a,b])=>f(x+a- (x>70?140:0)*0 ,y+b));
+if(q==='copos'){[[35,35],[105,105]].forEach(([x,y])=>{for(const ox of[0,-140,140])for(const oy of[0,-140,140])flake(x+ox,y+oy,11,'#E3EAF2')});
+ [[105,35],[35,105]].forEach(([x,y])=>el('circle',{cx:x,cy:y,r:2.2,fill:'#E6ECF3'}))}
+if(q==='estrellas'){[[35,35],[105,105]].forEach(([x,y])=>star(x,y,9,'#FBE3CF'));[[105,35],[35,105]].forEach(([x,y])=>star(x,y,5,'#E6ECF3'))}
+if(q==='esferas'){[[35,35,'#FBE3CF'],[105,105,'#DCEBD5']].forEach(([x,y,c])=>{el('line',{x1:x,y1:y-14,x2:x,y2:y-8,stroke:'#E3EAF2','stroke-width':1.5});el('rect',{x:x-3,y:y-10,width:6,height:4,rx:1,fill:'#E3EAF2'});el('circle',{cx:x,cy:y,r:7,fill:c})});[[105,35],[35,105]].forEach(([x,y])=>star(x,y,4,'#E6ECF3'))}
+</script></body></html>
