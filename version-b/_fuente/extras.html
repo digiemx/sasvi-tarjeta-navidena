@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@1,9..144,500&family=Plus+Jakarta+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:transparent}svg{display:none}</style></head><body>
+<!-- #banda: bloque 2027 -->
+<svg id="banda" width="1040" height="560" viewBox="0 0 1040 560" xmlns="http://www.w3.org/2000/svg">
+<defs>
+ <linearGradient id="ob" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F59443"/><stop offset=".55" stop-color="#ED7523"/><stop offset="1" stop-color="#C9581A"/></linearGradient>
+ <radialGradient id="lg" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#FFD9AE" stop-opacity=".55"/><stop offset="1" stop-color="#FFD9AE" stop-opacity="0"/></radialGradient>
+ <clipPath id="cp"><rect width="1040" height="560" rx="48"/></clipPath>
+ <pattern id="pt" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M40 30 L42 38 L50 40 L42 42 L40 50 L38 42 L30 40 L38 38Z" fill="#FFFFFF" opacity=".12"/><circle cx="0" cy="0" r="2" fill="#fff" opacity=".12"/><circle cx="80" cy="80" r="2" fill="#fff" opacity=".12"/></pattern>
+</defs>
+<g clip-path="url(#cp)">
+ <rect width="1040" height="560" fill="url(#ob)"/>
+ <rect width="1040" height="560" fill="url(#pt)"/>
+ <ellipse cx="520" cy="270" rx="420" ry="220" fill="url(#lg)"/>
+ <!-- listón vertical y moño -->
+ <rect x="0" y="236" width="1040" height="0" fill="none"/>
+ <g id="pine"></g>
+</g>
+<rect x="18" y="18" width="1004" height="524" rx="34" fill="none" stroke="#FFFFFF" stroke-opacity=".55" stroke-width="2" stroke-dasharray="1 10" stroke-linecap="round"/>
+<text x="520" y="150" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="26" letter-spacing="10" fill="#FFFFFF">BIENVENIDO</text>
+<text x="520" y="350" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="500" font-size="230" fill="#A9480E" opacity=".35" transform="translate(6 8)">2027</text>
+<text x="520" y="350" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="500" font-size="230" fill="#FFFFFF">2027</text>
+<line x1="250" y1="418" x2="320" y2="418" stroke="#fff" stroke-width="2" opacity=".7"/>
+<line x1="720" y1="418" x2="790" y2="418" stroke="#fff" stroke-width="2" opacity=".7"/>
+<text x="520" y="428" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="600" font-size="32" fill="#FFFFFF">que llegue sano y salvo</text>
+<g id="orns"></g>
+</svg>
+<!-- #div: separador con esfera central -->
+<svg id="div" width="960" height="80" viewBox="0 0 960 80" xmlns="http://www.w3.org/2000/svg">
+<defs><radialGradient id="b1" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#FFC896"/><stop offset=".45" stop-color="#ED7523"/><stop offset="1" stop-color="#A9480E"/></radialGradient></defs>
+<line x1="80" y1="46" x2="400" y2="46" stroke="#D6DFEA" stroke-width="3" stroke-linecap="round"/>
+<line x1="560" y1="46" x2="880" y2="46" stroke="#D6DFEA" stroke-width="3" stroke-linecap="round"/>
+<g id="dv"></g>
+</svg>
+<script>
+const NS='http://www.w3.org/2000/svg';const q=location.hash.slice(1)||'banda';
+document.getElementById(q).style.display='block';
+function el(p,t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);document.getElementById(p).appendChild(e);return e}
+let sd=7;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
+// pino en las esquinas superiores
+function sprig(cx,cy,dir){for(let i=0;i<46;i++){const t=i/45,x=cx+dir*t*230,y=cy+Math.sin(t*3)*8;for(let k=0;k<3;k++){const a=(dir>0?60:120)+(k-1)*35+(r()-.5)*20;const L=22+r()*12;const ar=a*Math.PI/180;
+ el('pine','path',{d:`M${x} ${y} l ${Math.cos(ar)*L} ${Math.sin(ar)*L}`,stroke:['#1E5A2A','#2C7334','#4FA046'][k],'stroke-width':5,'stroke-linecap':'round'})}}}
+sprig(-10,-6,1);sprig(1050,-6,-1);
+// esferas en las esquinas
+function orn(x,y,R,c0,c1){const id='g'+x;const d=document.querySelector('#banda defs');const g=document.createElementNS(NS,'radialGradient');g.id=id;g.setAttribute('cx','35%');g.setAttribute('cy','30%');g.setAttribute('r','75%');
+ [[0,c0],[1,c1]].forEach(([o,c])=>{const s=document.createElementNS(NS,'stop');s.setAttribute('offset',o);s.setAttribute('stop-color',c);g.appendChild(s)});d.appendChild(g);
+ el('orns','line',{x1:x,y1:0,x2:x,y2:y-R-10,stroke:'#FFE3C6','stroke-width':2});el('orns','rect',{x:x-8,y:y-R-12,width:16,height:12,rx:3,fill:'#D2A85C'});
+ el('orns','circle',{cx:x,cy:y,r:R,fill:`url(#${id})`});el('orns','ellipse',{cx:x-R*.35,cy:y-R*.4,rx:R*.25,ry:R*.13,fill:'#fff',opacity:.6,transform:`rotate(-35 ${x-R*.35} ${y-R*.4})`})}
+orn(130,140,30,'#6E9BD0','#14335A');orn(205,90,20,'#9ED27C','#2C7334');orn(910,140,30,'#6E9BD0','#14335A');orn(835,90,20,'#FFFFFF','#C9D5E2');
+// separador: esfera naranja con estrellas
+el('dv','line',{x1:480,y1:0,x2:480,y2:16,stroke:'#C9D3DF','stroke-width':2});el('dv','rect',{x:472,y:14,width:16,height:10,rx:3,fill:'#D2A85C'});
+el('dv','circle',{cx:480,cy:46,r:22,fill:'url(#b1)'});el('dv','ellipse',{cx:472,cy:37,rx:6,ry:3,fill:'#fff',opacity:.7,transform:'rotate(-35 472 37)'});
+function star(x,y,s,c){el('dv','path',{d:`M${x} ${y-s} L${x+s*.2} ${y-s*.2} L${x+s} ${y} L${x+s*.2} ${y+s*.2} L${x} ${y+s} L${x-s*.2} ${y+s*.2} L${x-s} ${y} L${x-s*.2} ${y-s*.2}Z`,fill:c})}
+star(430,46,10,'#3F8F3A');star(530,46,10,'#3F8F3A');star(410,46,5,'#1A3D66');star(550,46,5,'#1A3D66');
+</script></body></html>
