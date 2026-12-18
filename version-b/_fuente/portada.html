@@ -11,8 +11,8 @@
 <rect width="1200" height="1000" fill="url(#sky)"/>
 <g id="flakes"></g>
 <g id="orn"></g>
-<text x="600" y="780" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="500" font-size="128" fill="#1A3D66" letter-spacing="-2">Feliz Navidad</text>
-<text x="600" y="852" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="38" fill="#ED7523" letter-spacing="12">Y PRÓSPERO 2027</text>
+<text x="600" y="750" text-anchor="middle" font-family="Fraunces" font-style="italic" font-weight="500" font-size="128" fill="#1A3D66" letter-spacing="-2">Feliz Navidad</text>
+<text x="600" y="820" text-anchor="middle" font-family="Plus Jakarta Sans" font-weight="800" font-size="38" fill="#ED7523" letter-spacing="12">Y PRÓSPERO 2027</text>
 </svg>
 <script>
 const NS='http://www.w3.org/2000/svg';let sd=23;const r=()=>{sd=(sd*16807)%2147483647;return sd/2147483647};
@@ -78,6 +78,6 @@ for(let i=0;i<12;i++)st(T,i*100+50,40,8,'#FFFFFF',.85);
 [[140,520,16],[470,620,10],[760,600,12],[1080,560,16],[180,260,10],[1040,250,12],[430,140,8],[780,150,8]].forEach(([x,y,s])=>st(O,x,y,s,'#E0B562'));
 // colinas nevadas al pie
 const H=el('g',{});S.insertBefore(H,S.querySelector('text'));
-el('path',{d:'M0 1000 V900 C 200 840 380 870 600 880 C 820 890 1000 830 1200 870 V1000Z',fill:'#DCE7F2'},H);
-el('path',{d:'M0 1000 V950 C 260 900 460 940 640 935 C 860 930 1020 905 1200 930 V1000Z',fill:'#FFFFFF'},H);
+el('path',{d:'M0 1000 V930 C 200 890 380 905 600 912 C 820 918 1000 885 1200 910 V1000Z',fill:'#DCE7F2'},H);
+el('path',{d:'M0 1000 V965 C 260 940 460 958 640 955 C 860 952 1020 935 1200 952 V1000Z',fill:'#FFFFFF'},H);
 </script></body></html>
